@@ -1,0 +1,380 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="WFGkiZQkd4B69SvgH3GgWnohkv3LnNO-S4qVt5FUhG0" />
+    <meta name="description" content="Nderi Kennels - Elite canine protection, training, and breeding services in Nairobi, Kenya. Professional dog training, handler courses, and boarding since 2017.">
+    <title>{% block title %}Nderi • Protection Dogs{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+            background: #0a0f0c;
+            color: #e5e7eb;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 15, 12, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 1rem 2rem;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: white;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: #d4af37;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #e5e7eb;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #d4af37;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Flash Messages */
+        .flash-messages {
+            max-width: 1400px;
+            margin: 1rem auto;
+            padding: 0 2rem;
+        }
+
+        .flash {
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid #d4af37;
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0a0f0c;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr;
+            gap: 4rem;
+        }
+
+        .footer-brand h2 {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand h2 span {
+            color: #d4af37;
+        }
+
+        .contact-block {
+            margin: 2rem 0;
+        }
+
+        .contact-line {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .contact-line i {
+            width: 24px;
+            color: #d4af37;
+        }
+
+        .contact-line a, .contact-line span {
+            color: #e5e7eb;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .contact-line a:hover {
+            color: #d4af37;
+        }
+
+        .social-grid {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            font-size: 1.3rem;
+        }
+
+        .social-icon:hover {
+            background: #d4af37;
+            border-color: #d4af37;
+            color: #0a0f0c;
+        }
+
+        .hours-block {
+            background: rgba(212, 175, 55, 0.03);
+            border-radius: 24px;
+            padding: 1.5rem;
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            color: #9ca3af;
+        }
+
+        .hours-row .bold {
+            color: #d4af37;
+            font-weight: 600;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 4rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem 0;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="{{ url_for('index') }}">NDERI <span>KENNELS</span></a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}class="active"{% endif %}>Home</a></li>
+                <li><a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}class="active"{% endif %}>About</a></li>
+                <li><a href="{{ url_for('services') }}" {% if request.endpoint == 'services' %}class="active"{% endif %}>Services</a></li>
+                <li><a href="{{ url_for('training') }}" {% if request.endpoint == 'training' %}class="active"{% endif %}>Training</a></li>
+                <li><a href="{{ url_for('ratecard') }}" {% if request.endpoint == 'ratecard' %}class="active"{% endif %}>Ratecard</a></li>
+                <li><a href="{{ url_for('gallery') }}" {% if request.endpoint == 'gallery' %}class="active"{% endif %}>Gallery</a></li>
+                <li><a href="{{ url_for('contact') }}" {% if request.endpoint == 'contact' %}class="active"{% endif %}>Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h2>NDERI <span>KENNELS</span></h2>
+                <p style="color: #9ca3af; margin-bottom: 2rem;">Elite canine services in Nairobi since 2017. Protection, training, and care excellence.</p>
+                <div class="contact-block">
+                    <div class="contact-line">
+                        <i class="fas fa-phone-alt"></i>
+                        <a href="tel:+254705627844">+254 705 627 844</a>
+                    </div>
+                    <div class="contact-line">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:nderiprotectiondogs@gmail.com">nderiprotectiondogs@gmail.com</a>
+                    </div>
+                    <div class="contact-line">
+                        <i class="fas fa-map-pin"></i>
+                        <span>Nairobi, Kenya</span>
+                    </div>
+                    <div class="contact-line">
+                        <i class="fas fa-globe"></i>
+                        <a href="#">donmorrisnderi.ct.ws</a>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h3 style="color: white; margin-bottom: 1.5rem; font-size: 1.3rem;">Connect</h3>
+                <div class="social-grid">
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                </div>
+                <p style="color: #d4af37; margin-top: 1rem;">@donnderi</p>
+            </div>
+            <div class="hours-block">
+                <h3 style="color: white; margin-bottom: 1.5rem;">Hours</h3>
+                <div class="hours-row">
+                    <span>Mon-Fri</span>
+                    <span class="bold">8:00 - 18:00</span>
+                </div>
+                <div class="hours-row">
+                    <span>Saturday</span>
+                    <span class="bold">9:00 - 16:00</span>
+                </div>
+                <div class="hours-row">
+                    <span>Sunday</span>
+                    <span class="bold">Closed</span>
+                </div>
+                <div class="hours-row" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(212,175,55,0.2);">
+                    <span>Emergency</span>
+                    <span class="bold" style="color: #d4af37;">24/7</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© {{ year }} NDERI KENNELS — Excellence in Canine Services</div>
+            <div>
+                <i class="fas fa-paw" style="color: #d4af37;"></i>
+                <i class="fas fa-paw" style="color: #d4af37; margin: 0 0.5rem;"></i>
+                <i class="fas fa-paw" style="color: #d4af37;"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('show');
+            });
+        }
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!-- templates/training.html -->
+{% extends "base.html" %}
+
+{% block title %}Training Programs • Nderi Kennels{% endblock %}
+
+{% block extra_css %}
+<style>
+    .training-hero {
+        background: linear-gradient(135deg, #0f140f 0%, #111613 100%);
+        padding: 4rem 2rem;
+        text-align: center;
+    }
+
+    .training-hero h1 {
+        font-size: 3rem;
+        color: white;
+    }
+
+    .training-hero h1 span {
+        color: #d4af37;
+    }
+
+    .programs {
+        max-width: 1200px;
+        margin: 4rem auto;
+        padding: 0 2rem;
+    }
+
+    .program-card {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(212, 175, 55, 0.1);
+        border-radius: 24px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        transition: all 0.3s ease;
+    }
+
+    .program-card:hover {
+        border-color: rgba(212, 175, 55, 0.3);
+        transform: translateX(5px);
+    }
+
+    .program-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+    }
+
+    .program-header h2 {
+        color: #d4af37;
+        font-size: 1.8rem;
+    }
+
+    .program-duration {
+        background: rgba(212, 175, 55, 0.1);
+        padding: 0.25rem 1rem;
+        border-radius: 20px;
+        color: #d4af37;
+    }
+
+    .program-description {
+        color: #9ca3af;
+        margin-bottom: 1rem;
+        line-height: 1.6;
+    }
+
+    .program-outcomes {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    .program-outcomes li {
+        background: rgba(212, 175, 55, 0.05);
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        color: #d4af37;
+    }
+
+    .btn-small {
+        display: inline-block;
+        margin-top: 1rem;
+        padding: 0.5rem 1.5rem;
+        background: transparent;
+        border: 1px solid #d4af37;
+        color: #d4af37;
+        border-radius: 30px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn-small:hover {
+        background: #d4af37;
+        color: #0a0f0c;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="training-hero">
+    <h1>Training <span>Programs</span></h1>
+    <p style="color: #9ca3af; max-width: 600px; margin: 1rem auto;">Comprehensive training for every stage of development</p>
+</div>
+
+<div class="programs">
+    <div class="program-card">
+        <div class="program-header">
+            <h2>Basic Obedience</h2>
+            <span class="program-duration">2 Weeks</span>
+        </div>
+        <p class="program-description">Perfect for puppies and adult dogs needing foundational skills. This program establishes basic commands and proper behavior.</p>
+        <ul class="program-outcomes">
+            <li>Sit, Down, Stay</li>
+            <li>Recall (Come)</li>
+            <li>Leash Manners</li>
+            <li>Socialization</li>
+            <li>Potty Training</li>
+        </ul>
+        <a href="{{ url_for('contact') }}" class="btn-small">Enquire Now</a>
+    </div>
+
+    <div class="program-card">
+        <div class="program-header">
+            <h2>Advanced Obedience</h2>
+            <span class="program-duration">6 Weeks</span>
+        </div>
+        <p class="program-description">For dogs ready to advance beyond basics. Focuses on off-leash control, distance commands, and reliability in distracting environments.</p>
+        <ul class="program-outcomes">
+            <li>Off-Leash Control</li>
+            <li>Distance Commands</li>
+            <li>Impulse Control</li>
+            <li>Complex Scenarios</li>
+            <li>Public Access Ready</li>
+        </ul>
+        <a href="{{ url_for('contact') }}" class="btn-small">Enquire Now</a>
+    </div>
+
+    <div class="program-card">
+        <div class="program-header">
+            <h2>Personal Protection</h2>
+            <span class="program-duration">10-14 Weeks</span>
+        </div>
+        <p class="program-description">Elite training for dogs intended for personal or family protection. Dogs learn controlled defense and threat assessment.</p>
+        <ul class="program-outcomes">
+            <li>Handler Protection</li>
+            <li>Threat Assessment</li>
+            <li>Controlled Apprehension</li>
+            <li>Property Patrol</li>
+            <li>Vehicle Protection</li>
+        </ul>
+        <a href="{{ url_for('contact') }}" class="btn-small">Enquire Now</a>
+    </div>
+
+    <div class="program-card">
+        <div class="program-header">
+            <h2>Detection Training</h2>
+            <span class="program-duration">12-16 Weeks</span>
+        </div>
+        <p class="program-description">Specialized training for narcotics, explosives, or currency detection. Suitable for law enforcement and security applications.</p>
+        <ul class="program-outcomes">
+            <li>Odor Recognition</li>
+            <li>Search Patterns</li>
+            <li>Alert Indication</li>
+            <li>Handler Indication</li>
+            <li>Field Certification</li>
+        </ul>
+        <a href="{{ url_for('contact') }}" class="btn-small">Enquire Now</a>
+    </div>
+
+    <div class="program-card">
+        <div class="program-header">
+            <h2>Handler Course</h2>
+            <span class="program-duration">2 Weeks</span>
+        </div>
+        <p class="program-description">Professional certification for individuals who will handle protection or working dogs. Covers theory and practical application.</p>
+        <ul class="program-outcomes">
+            <li>Canine Psychology</li>
+            <li>Handling Techniques</li>
+            <li>Legal Framework</li>
+            <li>Emergency Procedures</li>
+            <li>Certification Exam</li>
+        </ul>
+        <a href="{{ url_for('contact') }}" class="btn-small">Enquire Now</a>
+    </div>
+</div>
+{% endblock %}

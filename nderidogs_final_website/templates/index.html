@@ -1,0 +1,313 @@
+<!-- templates/index.html -->
+{% extends "base.html" %}
+
+{% block title %}Nderi Kennels • Elite Protection Dogs Kenya{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero {
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: linear-gradient(135deg, #0a0f0c 0%, #111613 100%);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+        pointer-events: none;
+    }
+
+    .hero-content {
+        max-width: 900px;
+        padding: 2rem;
+        z-index: 2;
+    }
+
+    .hero-badge {
+        display: inline-block;
+        background: rgba(212, 175, 55, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 0.5rem 1.2rem;
+        border-radius: 100px;
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        color: #d4af37;
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(3rem, 10vw, 6rem);
+        font-weight: 800;
+        line-height: 0.9;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+        color: transparent;
+        -webkit-text-stroke: 2px rgba(212, 175, 55, 0.6);
+        margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+        color: #d4af37;
+        -webkit-text-stroke: 0;
+        display: block;
+        font-size: 0.8em;
+    }
+
+    .hero-tagline {
+        font-size: 1.5rem;
+        font-weight: 300;
+        color: #9ca3af;
+        margin-bottom: 2rem;
+    }
+
+    .btn-group {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+        background: #d4af37;
+        color: #0a0f0c;
+    }
+
+    .btn-primary:hover {
+        background: #c4a02e;
+        transform: translateY(-2px);
+    }
+
+    .btn-outline {
+        border: 2px solid #d4af37;
+        color: #d4af37;
+    }
+
+    .btn-outline:hover {
+        background: rgba(212, 175, 55, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .stats-section {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        max-width: 1200px;
+        margin: -50px auto 0;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(10px);
+        border-radius: 30px;
+        border: 1px solid rgba(212, 175, 55, 0.2);
+        position: relative;
+        z-index: 10;
+    }
+
+    .stat-card {
+        padding: 2rem;
+        text-align: center;
+        border-right: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .stat-card:last-child {
+        border-right: none;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #d4af37;
+    }
+
+    .featured-services {
+        max-width: 1400px;
+        margin: 5rem auto;
+        padding: 0 2rem;
+    }
+
+    .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        color: white;
+    }
+
+    .section-title span {
+        color: #d4af37;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+
+    .service-card {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(212, 175, 55, 0.1);
+        border-radius: 24px;
+        padding: 2rem;
+        transition: all 0.3s ease;
+    }
+
+    .service-card:hover {
+        border-color: rgba(212, 175, 55, 0.3);
+        transform: translateY(-5px);
+    }
+
+    .service-icon {
+        font-size: 3rem;
+        color: #d4af37;
+        margin-bottom: 1.5rem;
+    }
+
+    .service-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .testimonials {
+        background: linear-gradient(135deg, #111613 0%, #0a0f0c 100%);
+        padding: 5rem 2rem;
+        margin-top: 4rem;
+    }
+
+    .testimonial-grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+
+    .testimonial-card {
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 24px;
+        padding: 2rem;
+        border: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .testimonial-text {
+        font-style: italic;
+        color: #9ca3af;
+        margin-bottom: 1rem;
+    }
+
+    .testimonial-author {
+        color: #d4af37;
+        font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+        .stats-section {
+            grid-template-columns: repeat(2, 1fr);
+            margin-top: -30px;
+        }
+
+        .stat-card:nth-child(2) {
+            border-right: none;
+        }
+
+        .btn-group {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-content fade-in">
+        <div class="hero-badge">Est. 2017 • Nairobi</div>
+        <h1>
+            NDERI
+            <span>PROTECTION DOGS</span>
+        </h1>
+        <div class="hero-tagline">
+            Elite canine protection & training · Where champions are forged
+        </div>
+        <div class="btn-group">
+            <a href="{{ url_for('ratecard') }}" class="btn btn-primary">View Ratecard</a>
+            <a href="{{ url_for('contact') }}" class="btn btn-outline">Book Consultation</a>
+        </div>
+    </div>
+</div>
+
+<div class="stats-section">
+    <div class="stat-card">
+        <div class="stat-number">500+</div>
+        <div>Dogs Trained</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">8</div>
+        <div>Years Experience</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">24/7</div>
+        <div>Support</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">100%</div>
+        <div>Satisfaction</div>
+    </div>
+</div>
+
+<div class="featured-services">
+    <h2 class="section-title">Our <span>Services</span></h2>
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3>Protection Training</h3>
+            <p>Elite protection dogs trained for personal security, property protection, and family safety.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-graduation-cap"></i></div>
+            <h3>Handler Courses</h3>
+            <p>Professional certification for dog handlers. Learn to work with protection and service dogs.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-dog"></i></div>
+            <h3>Breeding Program</h3>
+            <p>Premium bloodlines bred for temperament, health, and working ability.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-home"></i></div>
+            <h3>Boarding Services</h3>
+            <p>Safe, comfortable boarding with professional care and daily exercise.</p>
+        </div>
+    </div>
+</div>
+
+<div class="testimonials">
+    <h2 class="section-title">What <span>Clients Say</span></h2>
+    <div class="testimonial-grid">
+        <div class="testimonial-card">
+            <p class="testimonial-text">"Nderi Kennels trained our family protection dog. The professionalism and expertise is unmatched. Highly recommend!"</p>
+            <p class="testimonial-author">— Michael K., Nairobi</p>
+        </div>
+        <div class="testimonial-card">
+            <p class="testimonial-text">"Completed the handler course and it was life-changing. Now I work with security dogs professionally."</p>
+            <p class="testimonial-author">— Sarah W., Kiambu</p>
+        </div>
+        <div class="testimonial-card">
+            <p class="testimonial-text">"Our German Shepherd from Nderi is the best decision we made. Excellent temperament and training."</p>
+            <p class="testimonial-author">— David M., Mombasa</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

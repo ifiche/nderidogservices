@@ -1,0 +1,215 @@
+<!-- templates/contact.html -->
+{% extends "base.html" %}
+
+{% block title %}Contact • Nderi Kennels{% endblock %}
+
+{% block extra_css %}
+<style>
+    .contact-hero {
+        background: linear-gradient(135deg, #0f140f 0%, #111613 100%);
+        padding: 4rem 2rem;
+        text-align: center;
+    }
+
+    .contact-hero h1 {
+        font-size: 3rem;
+        color: white;
+    }
+
+    .contact-hero h1 span {
+        color: #d4af37;
+    }
+
+    .contact-container {
+        max-width: 1200px;
+        margin: 4rem auto;
+        padding: 0 2rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+    }
+
+    .contact-info h2, .contact-form h2 {
+        color: #d4af37;
+        margin-bottom: 1.5rem;
+        font-size: 1.8rem;
+    }
+
+    .contact-details {
+        margin-bottom: 2rem;
+    }
+
+    .contact-detail {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .contact-detail i {
+        width: 40px;
+        height: 40px;
+        background: rgba(212, 175, 55, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #d4af37;
+        font-size: 1.2rem;
+    }
+
+    .contact-detail a, .contact-detail span {
+        color: #e5e7eb;
+        text-decoration: none;
+    }
+
+    .contact-detail a:hover {
+        color: #d4af37;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #e5e7eb;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(212, 175, 55, 0.2);
+        border-radius: 12px;
+        color: white;
+        font-family: inherit;
+        transition: all 0.3s ease;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+        outline: none;
+        border-color: #d4af37;
+    }
+
+    .submit-btn {
+        background: #d4af37;
+        color: #0a0f0c;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+        background: #c4a02e;
+        transform: translateY(-2px);
+    }
+
+    .map-section {
+        max-width: 1200px;
+        margin: 2rem auto 4rem;
+        padding: 0 2rem;
+    }
+
+    .map-placeholder {
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 24px;
+        padding: 3rem;
+        text-align: center;
+        border: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    @media (max-width: 768px) {
+        .contact-container {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="contact-hero">
+    <h1>Contact <span>Us</span></h1>
+    <p style="color: #9ca3af; max-width: 600px; margin: 1rem auto;">Get in touch for inquiries, consultations, or to schedule a visit</p>
+</div>
+
+<div class="contact-container">
+    <div class="contact-info">
+        <h2>Get In Touch</h2>
+        <div class="contact-details">
+            <div class="contact-detail">
+                <i class="fas fa-phone-alt"></i>
+                <a href="tel:+254705627844">+254 705 627 844</a>
+            </div>
+            <div class="contact-detail">
+                <i class="fas fa-envelope"></i>
+                <a href="mailto:nderiprotectiondogs@gmail.com">nderiprotectiondogs@gmail.com</a>
+            </div>
+            <div class="contact-detail">
+                <i class="fas fa-map-pin"></i>
+                <span>Nairobi, Kenya</span>
+            </div>
+            <div class="contact-detail">
+                <i class="fas fa-clock"></i>
+                <span>Mon-Fri: 8am-6pm | Sat: 9am-4pm | Sun: Closed</span>
+            </div>
+        </div>
+
+        <h2 style="margin-top: 2rem;">Emergency Support</h2>
+        <div class="contact-detail">
+            <i class="fas fa-phone-alt"></i>
+            <a href="tel:+254705627844">24/7 Emergency: +254 705 627 844</a>
+        </div>
+    </div>
+
+    <div class="contact-form">
+        <h2>Send a Message</h2>
+        <form method="POST" action="{{ url_for('contact') }}">
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone">
+            </div>
+            <div class="form-group">
+                <label for="service">Service of Interest</label>
+                <select id="service" name="service">
+                    <option value="">Select a service</option>
+                    <option value="protection">Protection Training</option>
+                    <option value="obedience">Obedience Training</option>
+                    <option value="handler">Handler Course</option>
+                    <option value="breeding">Breeding Program</option>
+                    <option value="boarding">Boarding</option>
+                    <option value="grooming">Grooming</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+    </div>
+</div>
+
+<div class="map-section">
+    <div class="map-placeholder">
+        <i class="fas fa-map-marker-alt" style="font-size: 3rem; color: #d4af37; margin-bottom: 1rem;"></i>
+        <p style="color: #9ca3af;">Visit us in Nairobi, Kenya</p>
+        <p style="color: #6b7280; margin-top: 0.5rem;">Call ahead to schedule a visit to our kennels</p>
+    </div>
+</div>
+{% endblock %}

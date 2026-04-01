@@ -1,0 +1,176 @@
+<!-- templates/services.html -->
+{% extends "base.html" %}
+
+{% block title %}Services • Nderi Kennels{% endblock %}
+
+{% block extra_css %}
+<style>
+    .services-hero {
+        background: linear-gradient(135deg, #0f140f 0%, #111613 100%);
+        padding: 4rem 2rem;
+        text-align: center;
+    }
+
+    .services-hero h1 {
+        font-size: 3rem;
+        color: white;
+    }
+
+    .services-hero h1 span {
+        color: #d4af37;
+    }
+
+    .services-list {
+        max-width: 1200px;
+        margin: 4rem auto;
+        padding: 0 2rem;
+    }
+
+    .service-detail {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 3rem;
+        margin-bottom: 4rem;
+        padding-bottom: 3rem;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .service-detail:last-child {
+        border-bottom: none;
+    }
+
+    .service-icon-large {
+        font-size: 5rem;
+        color: #d4af37;
+        text-align: center;
+    }
+
+    .service-info h2 {
+        color: #d4af37;
+        margin-bottom: 1rem;
+        font-size: 2rem;
+    }
+
+    .service-info p {
+        color: #9ca3af;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+    }
+
+    .service-features {
+        list-style: none;
+        margin-top: 1rem;
+    }
+
+    .service-features li {
+        margin: 0.5rem 0;
+        color: #e5e7eb;
+    }
+
+    .service-features i {
+        color: #d4af37;
+        margin-right: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+        .service-detail {
+            grid-template-columns: 1fr;
+            text-align: center;
+            gap: 1rem;
+        }
+
+        .service-features {
+            text-align: left;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="services-hero">
+    <h1>Our <span>Services</span></h1>
+    <p style="color: #9ca3af; max-width: 600px; margin: 1rem auto;">Comprehensive canine solutions for every need</p>
+</div>
+
+<div class="services-list">
+    <div class="service-detail">
+        <div class="service-icon-large">
+            <i class="fas fa-shield-alt"></i>
+        </div>
+        <div class="service-info">
+            <h2>Protection Dog Training</h2>
+            <p>Our elite protection training program develops dogs that are confident, controlled, and capable of protecting their handlers and property. We work with various breeds including German Shepherds, Belgian Malinois, and Rottweilers.</p>
+            <ul class="service-features">
+                <li><i class="fas fa-check"></i> Personal protection</li>
+                <li><i class="fas fa-check"></i> Property guarding</li>
+                <li><i class="fas fa-check"></i> Threat assessment</li>
+                <li><i class="fas fa-check"></i> Controlled aggression</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="service-detail">
+        <div class="service-icon-large">
+            <i class="fas fa-graduation-cap"></i>
+        </div>
+        <div class="service-info">
+            <h2>Handler Certification</h2>
+            <p>Professional training for individuals who want to work with protection and service dogs. Our certification program covers canine psychology, handling techniques, legal aspects, and emergency procedures.</p>
+            <ul class="service-features">
+                <li><i class="fas fa-check"></i> 2-week intensive course</li>
+                <li><i class="fas fa-check"></i> Practical hands-on training</li>
+                <li><i class="fas fa-check"></i> Industry-recognized certification</li>
+                <li><i class="fas fa-check"></i> Ongoing support</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="service-detail">
+        <div class="service-icon-large">
+            <i class="fas fa-dog"></i>
+        </div>
+        <div class="service-info">
+            <h2>Breeding Program</h2>
+            <p>We maintain a selective breeding program focused on producing dogs with exceptional temperament, health, and working ability. All breeding dogs are health tested and selected for optimal genetic traits.</p>
+            <ul class="service-features">
+                <li><i class="fas fa-check"></i> Premium bloodlines</li>
+                <li><i class="fas fa-check"></i> Health guarantee</li>
+                <li><i class="fas fa-check"></i> Early socialization</li>
+                <li><i class="fas fa-check"></i> Lifetime support</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="service-detail">
+        <div class="service-icon-large">
+            <i class="fas fa-home"></i>
+        </div>
+        <div class="service-info">
+            <h2>Boarding & Care</h2>
+            <p>Safe, comfortable boarding facilities with professional supervision. Each dog receives daily exercise, proper nutrition, and individualized attention.</p>
+            <ul class="service-features">
+                <li><i class="fas fa-check"></i> Climate-controlled kennels</li>
+                <li><i class="fas fa-check"></i> Daily exercise sessions</li>
+                <li><i class="fas fa-check"></i> Veterinary supervision</li>
+                <li><i class="fas fa-check"></i> 24/7 security</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="service-detail">
+        <div class="service-icon-large">
+            <i class="fas fa-scissors"></i>
+        </div>
+        <div class="service-info">
+            <h2>Professional Grooming</h2>
+            <p>Full-service grooming by experienced professionals. We cater to all breeds and coat types.</p>
+            <ul class="service-features">
+                <li><i class="fas fa-check"></i> Bathing & drying</li>
+                <li><i class="fas fa-check"></i> Haircuts & styling</li>
+                <li><i class="fas fa-check"></i> Nail trimming</li>
+                <li><i class="fas fa-check"></i> Teeth cleaning</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

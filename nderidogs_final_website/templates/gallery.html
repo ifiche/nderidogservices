@@ -1,0 +1,354 @@
+{% extends "base.html" %}
+
+{% block title %}Gallery • Nderi Kennels{% endblock %}
+
+{% block extra_css %}
+<style>
+    .gallery-hero {
+        background: linear-gradient(135deg, #0f140f 0%, #111613 100%);
+        padding: 4rem 2rem;
+        text-align: center;
+    }
+
+    .gallery-hero h1 {
+        font-size: 3rem;
+        color: white;
+    }
+
+    .gallery-hero h1 span {
+        color: #d4af37;
+    }
+
+    .gallery-stats {
+        max-width: 1200px;
+        margin: 2rem auto 0;
+        padding: 1rem;
+        background: rgba(212, 175, 55, 0.1);
+        border-radius: 12px;
+        display: inline-block;
+    }
+
+    .gallery-grid {
+        max-width: 1400px;
+        margin: 4rem auto;
+        padding: 0 2rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 2rem;
+    }
+
+    .gallery-item {
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 24px;
+        overflow: hidden;
+        border: 1px solid rgba(212, 175, 55, 0.1);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+    }
+
+    .gallery-item:hover {
+        transform: translateY(-5px);
+        border-color: rgba(212, 175, 55, 0.3);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .image-container {
+        position: relative;
+        width: 100%;
+        height: 300px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #1a1f1a, #111613);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .gallery-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover .gallery-image {
+        transform: scale(1.05);
+    }
+
+    .image-placeholder {
+        font-size: 4rem;
+        color: #d4af37;
+        text-align: center;
+    }
+
+    .gallery-caption {
+        padding: 1.5rem;
+    }
+
+    .gallery-caption h3 {
+        color: white;
+        margin-bottom: 0.5rem;
+        font-size: 1.1rem;
+        word-break: break-word;
+    }
+
+    .gallery-caption p {
+        color: #9ca3af;
+        font-size: 0.85rem;
+    }
+
+    .image-info {
+        display: flex;
+        gap: 1rem;
+        margin-top: 0.5rem;
+        font-size: 0.75rem;
+        color: #6b7280;
+    }
+
+    /* Lightbox Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.95);
+        backdrop-filter: blur(10px);
+        animation: fadeIn 0.3s ease;
+    }
+
+    .modal-content {
+        position: relative;
+        margin: auto;
+        padding: 20px;
+        width: 90%;
+        max-width: 1200px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .modal-image {
+        width: 100%;
+        max-height: 80vh;
+        object-fit: contain;
+        border-radius: 12px;
+    }
+
+    .close-modal {
+        position: absolute;
+        top: 20px;
+        right: 40px;
+        color: white;
+        font-size: 40px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: color 0.3s ease;
+        z-index: 2001;
+    }
+
+    .close-modal:hover {
+        color: #d4af37;
+    }
+
+    .modal-caption {
+        text-align: center;
+        color: white;
+        margin-top: 1rem;
+        font-size: 1.1rem;
+    }
+
+    .nav-buttons {
+        position: absolute;
+        top: 50%;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        transform: translateY(-50%);
+        padding: 0 20px;
+    }
+
+    .nav-btn {
+        background: rgba(212, 175, 55, 0.3);
+        color: white;
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .nav-btn:hover {
+        background: #d4af37;
+        color: #0a0f0c;
+    }
+
+    .empty-gallery {
+        text-align: center;
+        padding: 4rem;
+        color: #9ca3af;
+    }
+
+    .empty-gallery i {
+        font-size: 4rem;
+        color: #d4af37;
+        margin-bottom: 1rem;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+        .gallery-grid {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .image-container {
+            height: 250px;
+        }
+
+        .close-modal {
+            top: 10px;
+            right: 20px;
+            font-size: 30px;
+        }
+
+        .nav-btn {
+            width: 40px;
+            height: 40px;
+            font-size: 1rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="gallery-hero">
+    <h1>Our <span>Gallery</span></h1>
+    <p style="color: #9ca3af; max-width: 600px; margin: 1rem auto;">Images from our kennels and training sessions</p>
+    {% if images %}
+    <div class="gallery-stats">
+        <i class="fas fa-images"></i> {{ images|length }} images found
+    </div>
+    {% endif %}
+</div>
+
+<div class="gallery-grid">
+    {% if images %}
+        {% for image in images %}
+        <div class="gallery-item" onclick="openModal({{ loop.index0 }})">
+            <div class="image-container">
+                <img class="gallery-image" src="{{ url_for('uploaded_file', filename=image.filename) }}" alt="{{ image.filename }}" loading="lazy">
+            </div>
+            <div class="gallery-caption">
+                <h3>{{ image.filename }}</h3>
+                <div class="image-info">
+                    <span><i class="fas fa-calendar"></i> {{ image.modified }}</span>
+                    <span><i class="fas fa-database"></i> {{ (image.size / 1024)|round|int }} KB</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-gallery" style="grid-column: 1/-1;">
+            <i class="fas fa-camera"></i>
+            <h3 style="color: white; margin: 1rem 0;">No images found</h3>
+            <p>Please add images to the root directory of the application.</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">Supported formats: JPG, JPEG, PNG, GIF, WEBP, BMP</p>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Lightbox Modal -->
+<div id="imageModal" class="modal">
+    <span class="close-modal" onclick="closeModal()">&times;</span>
+    <div class="modal-content">
+        <img class="modal-image" id="modalImage" src="" alt="">
+        <div class="modal-caption" id="modalCaption"></div>
+    </div>
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="prevImage()">❮</button>
+        <button class="nav-btn" onclick="nextImage()">❯</button>
+    </div>
+</div>
+
+<script>
+    let currentImages = [];
+    let currentIndex = 0;
+
+    {% if images %}
+        // Store all image data
+        currentImages = [
+            {% for image in images %}
+            {
+                filename: "{{ image.filename }}",
+                url: "{{ url_for('uploaded_file', filename=image.filename) }}"
+            },
+            {% endfor %}
+        ];
+    {% endif %}
+
+    function openModal(index) {
+        if (!currentImages.length) return;
+        currentIndex = index;
+        const image = currentImages[currentIndex];
+        const modal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalCaption = document.getElementById('modalCaption');
+
+        modalImage.src = image.url;
+        modalCaption.textContent = image.filename;
+        modal.style.display = "block";
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('imageModal');
+        modal.style.display = "none";
+        document.body.style.overflow = "auto";
+    }
+
+    function prevImage() {
+        if (currentImages.length === 0) return;
+        currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+        const image = currentImages[currentIndex];
+        document.getElementById('modalImage').src = image.url;
+        document.getElementById('modalCaption').textContent = image.filename;
+    }
+
+    function nextImage() {
+        if (currentImages.length === 0) return;
+        currentIndex = (currentIndex + 1) % currentImages.length;
+        const image = currentImages[currentIndex];
+        document.getElementById('modalImage').src = image.url;
+        document.getElementById('modalCaption').textContent = image.filename;
+    }
+
+    // Close modal on escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeModal();
+        }
+        if (e.key === 'ArrowLeft') {
+            prevImage();
+        }
+        if (e.key === 'ArrowRight') {
+            nextImage();
+        }
+    });
+
+    // Close modal when clicking outside
+    const modal = document.getElementById('imageModal');
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+</script>
+{% endblock %}

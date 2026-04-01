@@ -1,0 +1,157 @@
+<!-- templates/about.html -->
+{% extends "base.html" %}
+
+{% block title %}About Us • Nderi Kennels{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-hero {
+        background: linear-gradient(135deg, #0f140f 0%, #111613 100%);
+        padding: 4rem 2rem;
+        text-align: center;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .about-hero h1 {
+        font-size: 3rem;
+        color: white;
+    }
+
+    .about-hero h1 span {
+        color: #d4af37;
+    }
+
+    .about-content {
+        max-width: 1200px;
+        margin: 4rem auto;
+        padding: 0 2rem;
+    }
+
+    .mission-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        margin-bottom: 4rem;
+        align-items: center;
+    }
+
+    .mission-text h2 {
+        color: #d4af37;
+        margin-bottom: 1rem;
+        font-size: 1.8rem;
+    }
+
+    .mission-text p {
+        color: #9ca3af;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+    }
+
+    .mission-stats {
+        background: rgba(212, 175, 55, 0.05);
+        border-radius: 24px;
+        padding: 2rem;
+        border: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .stat-item {
+        margin-bottom: 1.5rem;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #d4af37;
+    }
+
+    .team-section {
+        margin-top: 4rem;
+    }
+
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .team-card {
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 24px;
+        padding: 2rem;
+        text-align: center;
+        border: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .team-icon {
+        font-size: 4rem;
+        color: #d4af37;
+        margin-bottom: 1rem;
+    }
+
+    @media (max-width: 768px) {
+        .mission-section {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="about-hero">
+    <h1>About <span>Nderi Kennels</span></h1>
+    <p style="color: #9ca3af; max-width: 600px; margin: 1rem auto;">Elite canine excellence since 2017</p>
+</div>
+
+<div class="about-content">
+    <div class="mission-section">
+        <div class="mission-text">
+            <h2>Our Mission</h2>
+            <p>At Nderi Kennels, we are dedicated to breeding, training, and providing exceptional protection dogs and canine services. Our mission is to create strong, reliable partnerships between dogs and their handlers through professional training and ethical breeding practices.</p>
+            <p>Founded in 2017 in Nairobi, we have grown to become one of Kenya's premier canine service providers, trusted by families, security firms, and individuals across the country.</p>
+            <p>Our approach combines modern training techniques with deep understanding of canine psychology, ensuring each dog reaches its full potential.</p>
+        </div>
+        <div class="mission-stats">
+            <div class="stat-item">
+                <div class="stat-value">500+</div>
+                <div>Dogs Successfully Trained</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">50+</div>
+                <div>Professional Handlers Certified</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">8+</div>
+                <div>Years of Excellence</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="team-section">
+        <h2 style="color: white; text-align: center; margin-bottom: 2rem;">Our <span style="color: #d4af37;">Values</span></h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-icon"><i class="fas fa-heart"></i></div>
+                <h3>Passion</h3>
+                <p style="color: #9ca3af;">Deep love and respect for every dog we work with.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-icon"><i class="fas fa-medal"></i></div>
+                <h3>Excellence</h3>
+                <p style="color: #9ca3af;">Commitment to the highest training standards.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-icon"><i class="fas fa-handshake"></i></div>
+                <h3>Integrity</h3>
+                <p style="color: #9ca3af;">Honest, transparent relationships with clients.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Continuous Growth</h3>
+                <p style="color: #9ca3af;">Always learning and improving our methods.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

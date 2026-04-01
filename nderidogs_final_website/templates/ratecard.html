@@ -1,0 +1,370 @@
+<!-- templates/ratecard.html -->
+{% extends "base.html" %}
+
+{% block title %}Ratecard • Nderi Kennels Pricing{% endblock %}
+
+{% block extra_css %}
+<style>
+    .rate-card-container {
+        max-width: 1400px;
+        margin: 2rem auto;
+        background: #111613;
+        border-radius: 48px;
+        box-shadow: 0 30px 60px -20px rgba(0,0,0,0.8);
+        overflow: hidden;
+    }
+
+    .hero-rate {
+        padding: 4rem 3rem;
+        background: linear-gradient(180deg, #0f140f 0%, #111613 100%);
+        border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .hero-rate h1 {
+        font-size: clamp(3rem, 10vw, 5rem);
+        font-weight: 800;
+        line-height: 0.9;
+        text-transform: uppercase;
+        color: transparent;
+        -webkit-text-stroke: 2px rgba(212, 175, 55, 0.6);
+    }
+
+    .hero-rate h1 span {
+        color: #d4af37;
+        -webkit-text-stroke: 0;
+    }
+
+    .content-rate {
+        padding: 3rem;
+    }
+
+    .tier-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin: 2rem 0;
+    }
+
+    .tier-card {
+        background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.5) 100%);
+        border-radius: 20px;
+        padding: 2rem 1.5rem;
+        text-align: center;
+        border: 1px solid rgba(212, 175, 55, 0.15);
+        position: relative;
+    }
+
+    .tier-card.popular::before {
+        content: '★ MOST POPULAR';
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #d4af37;
+        color: #0a0f0c;
+        font-size: 0.7rem;
+        font-weight: 700;
+        padding: 0.25rem 1rem;
+        border-radius: 100px;
+        letter-spacing: 1px;
+    }
+
+    .tier-name {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: white;
+        margin-bottom: 1rem;
+    }
+
+    .tier-price {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #d4af37;
+        margin-bottom: 1rem;
+    }
+
+    .tier-price small {
+        font-size: 1rem;
+        color: #6b7280;
+    }
+
+    .tier-features {
+        list-style: none;
+        margin: 1.5rem 0;
+        color: #9ca3af;
+    }
+
+    .tier-features li {
+        margin: 0.5rem 0;
+    }
+
+    .tier-features i {
+        color: #d4af37;
+        margin-right: 0.5rem;
+    }
+
+    .service-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        margin: 2rem 0;
+    }
+
+    .service-card {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(212, 175, 55, 0.1);
+        border-radius: 24px;
+        padding: 2rem;
+        transition: all 0.3s ease;
+    }
+
+    .service-card:hover {
+        border-color: rgba(212, 175, 55, 0.3);
+        transform: translateY(-4px);
+    }
+
+    .card-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        color: #d4af37;
+    }
+
+    .card-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .card-price {
+        color: #d4af37;
+        font-weight: 700;
+        font-size: 1.5rem;
+    }
+
+    .price-block {
+        background: rgba(0,0,0,0.2);
+        border-radius: 24px;
+        margin: 2rem 0;
+        border: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .price-header {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        padding: 1rem 1.5rem;
+        background: rgba(212, 175, 55, 0.05);
+        border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        color: #d4af37;
+        font-weight: 600;
+    }
+
+    .price-row {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid rgba(255,255,255,0.02);
+    }
+
+    .price-row:last-child {
+        border-bottom: none;
+    }
+
+    .price-amount {
+        color: #d4af37;
+        font-weight: 600;
+    }
+
+    .notice-board {
+        background: linear-gradient(135deg, #1a1f1a 0%, #111613 100%);
+        border: 1px solid #d4af37;
+        border-radius: 32px;
+        padding: 2rem;
+        margin: 3rem 0;
+    }
+
+    .notice-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+
+    .notice-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #d1d5db;
+    }
+
+    .notice-item i {
+        color: #d4af37;
+    }
+
+    @media (max-width: 768px) {
+        .tier-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .price-header, .price-row {
+            grid-template-columns: 1fr;
+            gap: 0.5rem;
+        }
+
+        .content-rate {
+            padding: 1.5rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="rate-card-container">
+    <div class="hero-rate">
+        <h1>RATE <span>CARD</span></h1>
+        <p style="color: #9ca3af; margin-top: 1rem;">Transparent pricing for all our services</p>
+    </div>
+
+    <div class="content-rate">
+        <!-- Training Tiers -->
+        <div class="tier-grid">
+            <div class="tier-card">
+                <div class="tier-name">Basic Obedience</div>
+                <div class="tier-price">30K <small>KES</small></div>
+                <ul class="tier-features">
+                    <li><i class="fas fa-check"></i> 2 weeks intensive</li>
+                    <li><i class="fas fa-check"></i> Sit, stay, recall</li>
+                    <li><i class="fas fa-check"></i> Leash manners</li>
+                    <li><i class="fas fa-check"></i> Socialization</li>
+                </ul>
+            </div>
+            <div class="tier-card popular">
+                <div class="tier-name">Advanced</div>
+                <div class="tier-price">70K <small>KES</small></div>
+                <ul class="tier-features">
+                    <li><i class="fas fa-check"></i> 6 weeks</li>
+                    <li><i class="fas fa-check"></i> Off-leash control</li>
+                    <li><i class="fas fa-check"></i> Distance commands</li>
+                    <li><i class="fas fa-check"></i> Complex scenarios</li>
+                </ul>
+            </div>
+            <div class="tier-card">
+                <div class="tier-name">Protection</div>
+                <div class="tier-price">100K <small>KES</small></div>
+                <ul class="tier-features">
+                    <li><i class="fas fa-check"></i> 10-14 weeks</li>
+                    <li><i class="fas fa-check"></i> Patrol training</li>
+                    <li><i class="fas fa-check"></i> Apprehension</li>
+                    <li><i class="fas fa-check"></i> Handler protection</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Specialized Services -->
+        <div class="service-grid">
+            <div class="service-card">
+                <div class="card-icon"><i class="fas fa-search"></i></div>
+                <div class="card-title">
+                    Detection
+                    <span class="card-price">120K</span>
+                </div>
+                <div class="card-desc">Narcotics, explosives, currency detection - 12-16 weeks</div>
+            </div>
+            <div class="service-card">
+                <div class="card-icon"><i class="fas fa-home"></i></div>
+                <div class="card-title">
+                    Home Guard
+                    <span class="card-price">75K</span>
+                </div>
+                <div class="card-desc">Property protection, intruder alert, family safety</div>
+            </div>
+            <div class="service-card">
+                <div class="card-icon"><i class="fas fa-tractor"></i></div>
+                <div class="card-title">
+                    Farm/Ranch
+                    <span class="card-price">85K</span>
+                </div>
+                <div class="card-desc">Livestock protection, predator control</div>
+            </div>
+            <div class="service-card">
+                <div class="card-icon"><i class="fas fa-user-tie"></i></div>
+                <div class="card-title">
+                    Handler Course
+                    <span class="card-price">30K</span>
+                </div>
+                <div class="card-desc">Professional handler certification</div>
+            </div>
+        </div>
+
+        <!-- Grooming -->
+        <div class="price-block">
+            <div class="price-header">
+                <div>Grooming Service</div>
+                <div>Size</div>
+                <div>Duration</div>
+                <div>Price</div>
+            </div>
+            <div class="price-row">
+                <div><strong>Full Groom</strong><br><small>Bath, cut, nails, ears</small></div>
+                <div>Small</div>
+                <div>1.5-2h</div>
+                <div class="price-amount">1,500 KES</div>
+            </div>
+            <div class="price-row">
+                <div><strong>Full Groom</strong></div>
+                <div>Medium</div>
+                <div>2-2.5h</div>
+                <div class="price-amount">2,500 KES</div>
+            </div>
+            <div class="price-row">
+                <div><strong>Full Groom + Deshed</strong></div>
+                <div>Large</div>
+                <div>2.5-3.5h</div>
+                <div class="price-amount">3,500 KES</div>
+            </div>
+        </div>
+
+        <!-- Boarding -->
+        <div class="price-block">
+            <div class="price-header">
+                <div>Size</div>
+                <div>Daily</div>
+                <div>Weekly</div>
+                <div>Monthly</div>
+            </div>
+            <div class="price-row">
+                <div><strong>Small</strong> <10kg</div>
+                <div class="price-amount">1,200</div>
+                <div>7,500 <span style="color:#10b981;">(save 1,900)</span></div>
+                <div>28,000 <span style="color:#10b981;">(save 8,000)</span></div>
+            </div>
+            <div class="price-row">
+                <div><strong>Medium</strong> 10-25kg</div>
+                <div class="price-amount">1,800</div>
+                <div>11,000 <span style="color:#10b981;">(save 1,600)</span></div>
+                <div>40,000 <span style="color:#10b981;">(save 14,000)</span></div>
+            </div>
+            <div class="price-row">
+                <div><strong>Large</strong> >25kg</div>
+                <div class="price-amount">2,500</div>
+                <div>15,000 <span style="color:#10b981;">(save 2,500)</span></div>
+                <div>55,000 <span style="color:#10b981;">(save 20,000)</span></div>
+            </div>
+        </div>
+
+        <!-- Notice Board -->
+        <div class="notice-board">
+            <div class="notice-grid">
+                <div class="notice-item"><i class="fas fa-percent"></i> All prices +16% VAT</div>
+                <div class="notice-item"><i class="fas fa-syringe"></i> Vaccinations required</div>
+                <div class="notice-item"><i class="fas fa-file-signature"></i> 50% deposit over 4 weeks</div>
+                <div class="notice-item"><i class="fas fa-calendar"></i> Valid until June 2026</div>
+                <div class="notice-item"><i class="fas fa-clock"></i> 48hr cancellation</div>
+                <div class="notice-item"><i class="fas fa-briefcase"></i> Corporate packages available</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
